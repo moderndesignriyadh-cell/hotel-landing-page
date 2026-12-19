@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كرم لاين KARAM LAYN — رأيك يهمنا</title>
+<meta name="description" content="رأيك يهمنا في كرم لاين: شاركنا رأيك حول إقامتك عبر استبيان سريع وسهل.">
+<meta name="theme-color" content="#123332">
+<style>
+  :root{--ink:#16302e;--ink-soft:#4c625e;--paper:#f7f3ea;--card:#fffdf8;--gold:#b98a3e;--gold-soft:#e9dcc2;--line:#e3dac6;--radius:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-tap-highlight-color:transparent}
+  header{background:linear-gradient(160deg,#0e2a28 0%,#17403c 70%,#1d4a43 100%);color:#f4ecd9;text-align:center;padding:40px 20px 30px;border-bottom:3px solid var(--gold)}
+  .logo-ar{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:800;line-height:1.25}
+  .logo-en{font-size:clamp(.95rem,4vw,1.25rem);font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--gold-soft);margin-top:2px}
+  .logo-rule{width:72px;height:2px;background:var(--gold);margin:16px auto 14px;border-radius:2px}
+  .tagline{font-size:1.05rem;color:#e8dfc9}
+  main{max-width:880px;margin:0 auto;padding:8px 16px 8px}
+  .section{margin-top:26px}
+  .section h2{font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .section h2::after{content:"";flex:1;height:1.5px;background:var(--line)}
+  footer{text-align:center;color:var(--ink-soft);font-size:.9rem;padding:34px 16px 40px}
+  footer .f-logo{font-weight:800;color:var(--ink);font-size:1rem}
+
+  .page-nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:880px; margin:18px auto 0; padding:0 16px; }
+  .page-nav a { flex:1 1 30%; max-width:280px; display:flex; align-items:center; justify-content:center; text-align:center; min-height:52px; padding:10px 8px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--ink-soft); font-weight:700; font-size:.95rem; text-decoration:none; }
+  .page-nav a.is-current { background:var(--ink); border-color:var(--ink); color:#f4ecd9; }
+
+  .hero{text-align:center;padding:30px 10px 6px}
+  .hero h1{font-size:clamp(1.7rem,7vw,2.5rem);font-weight:800;line-height:1.35}
+  .hero .en{font-size:1.1rem;color:var(--ink-soft);margin-top:6px}
+  .hero p.lead{max-width:640px;margin:18px auto 0;font-size:1.05rem;color:var(--ink-soft)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-top:16px;box-shadow:0 1px 3px rgba(22,48,46,.05)}
+  .panel h2{font-size:1.15rem;font-weight:800;margin-bottom:12px}
+  .stars{display:flex;justify-content:center;gap:6px;direction:ltr}
+  .stars button{background:none;border:none;cursor:pointer;font-size:2.6rem;line-height:1;color:#d8cdb2;padding:4px;transition:transform .1s}
+  .stars button.on{color:var(--gold)}
+  .stars button:active{transform:scale(1.15)}
+  .stars-label{text-align:center;color:var(--ink-soft);margin-top:8px;min-height:1.6em;font-weight:700}
+  .aspect{padding:12px 0;border-top:1px solid var(--line)}
+  .aspect:first-of-type{border-top:none;padding-top:2px}
+  .aspect h3{font-size:1.02rem;font-weight:800;margin-bottom:8px}
+  .choices{display:flex;gap:8px}
+  .choices button{flex:1;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+  .choices button.sel{background:var(--ink);border-color:var(--ink);color:#f4ecd9}
+  label.f{display:block;font-weight:800;margin:14px 0 6px}
+  label.f span{color:var(--ink-soft);font-weight:400;font-size:.9rem}
+  input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  .send{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:20px;border:none;border-radius:14px;background:#1e7a4f;color:#fff;font-family:inherit;font-weight:800;font-size:1.1rem;cursor:pointer}
+  .send:active{background:#17613e}
+  .err{display:none;margin-top:12px;background:#fbeae6;border:1px solid #eec3b8;color:#8c3b28;border-radius:12px;padding:10px 14px;text-align:center;font-weight:700}
+  .note{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-ar">كرم لاين</div>
+  <div class="logo-en" dir="ltr">KARAM LAYN</div>
+  <div class="logo-rule"></div>
+  <p class="tagline">نسعى دائمًا لتحسين تجربتك معنا</p>
+</header>
+<nav class="page-nav" aria-label="أقسام دليل النزلاء">
+  <a href="index.html">الأماكن القريبة</a>
+  <a href="channels.html">قنوات التلفزيون</a>
+  <a href="contact.html">تواصل وخدمات</a>
+  <a href="environment.html">حماية البيئة</a>
+  <a href="opinion.html" class="is-current" aria-current="page">رأيك يهمنا</a>
+</nav>
+<main>
+  <section class="hero">
+    <h1>رأيك يهمنا!</h1>
+    <p class="en" dir="ltr">Your opinion matters!</p>
+    <p class="lead">نسعى دائمًا لتحسين تجربتك معنا. شاركنا رأيك حول إقامتك عبر استبيان سريع وسهل.</p>
+  </section>
+
+  <section class="panel" aria-label="التقييم العام">
+    <h2 style="text-align:center">كيف تقيّم إقامتك عمومًا؟</h2>
+    <div class="stars" id="stars" role="radiogroup" aria-label="تقييم من خمس نجوم">
+      <button type="button" data-v="1" aria-label="نجمة واحدة">★</button>
+      <button type="button" data-v="2" aria-label="نجمتان">★</button>
+      <button type="button" data-v="3" aria-label="ثلاث نجوم">★</button>
+      <button type="button" data-v="4" aria-label="أربع نجوم">★</button>
+      <button type="button" data-v="5" aria-label="خمس نجوم">★</button>
+    </div>
+    <p class="stars-label" id="starsLabel">اختر عدد النجوم</p>
+  </section>
+
+  <section class="panel" aria-label="تقييم الجوانب">
+    <h2>قيّم جوانب إقامتك</h2>
+    <div class="aspect" data-key="clean" data-label="النظافة">
+      <h3>النظافة</h3>
+      <div class="choices">
+        <button type="button" data-val="ممتاز">ممتاز</button>
+        <button type="button" data-val="جيد">جيد</button>
+        <button type="button" data-val="يحتاج تحسين">يحتاج تحسين</button>
+      </div>
+    </div>
+    <div class="aspect" data-key="reception" data-label="الاستقبال والخدمة">
+      <h3>الاستقبال والخدمة</h3>
+      <div class="choices">
+        <button type="button" data-val="ممتاز">ممتاز</button>
+        <button type="button" data-val="جيد">جيد</button>
+        <button type="button" data-val="يحتاج تحسين">يحتاج تحسين</button>
+      </div>
+    </div>
+    <div class="aspect" data-key="comfort" data-label="الراحة">
+      <h3>الراحة</h3>
+      <div class="choices">
+        <button type="button" data-val="ممتاز">ممتاز</button>
+        <button type="button" data-val="جيد">جيد</button>
+        <button type="button" data-val="يحتاج تحسين">يحتاج تحسين</button>
+      </div>
+    </div>
+    <div class="aspect" data-key="location" data-label="الموقع">
+      <h3>الموقع</h3>
+      <div class="choices">
+        <button type="button" data-val="ممتاز">ممتاز</button>
+        <button type="button" data-val="جيد">جيد</button>
+        <button type="button" data-val="يحتاج تحسين">يحتاج تحسين</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="تعليقك">
+    <h2>أخبرنا أكثر</h2>
+    <label class="f" for="comment">تعليقك <span>(اختياري)</span></label>
+    <textarea id="comment" placeholder="ما الذي أعجبك؟ وما الذي نستطيع تحسينه؟"></textarea>
+    <label class="f" for="room">رقم الغرفة <span>(اختياري)</span></label>
+    <input type="text" id="room" inputmode="numeric" placeholder="مثال: 204">
+    <label class="f" for="name">الاسم <span>(اختياري)</span></label>
+    <input type="text" id="name" placeholder="اسمك الكريم">
+    <p class="err" id="err">فضلًا اختر تقييم النجوم أولًا حتى نتمكن من إرسال رأيك.</p>
+    <button class="send" id="send" type="button">إرسال رأيك عبر واتساب</button>
+    <p class="note">سيُفتح واتساب برسالة جاهزة فيها إجاباتك، اضغط إرسال هناك لإتمامها.</p>
+  </section>
+</main>
+<footer>
+  <div class="f-logo">كرم لاين KARAM LAYN</div>
+  <p>حي الشفا، الرياض — أهلاً وسهلاً بكم</p>
+</footer>
+<script>
+(function(){
+  var rating=0;
+  var labels={1:"ضعيف",2:"مقبول",3:"جيد",4:"جيد جدًا",5:"ممتاز"};
+  var starBtns=document.querySelectorAll("#stars button");
+  var starsLabel=document.getElementById("starsLabel");
+  var err=document.getElementById("err");
+  function paint(){
+    starBtns.forEach(function(b){ b.classList.toggle("on", +b.dataset.v<=rating); });
+    starsLabel.textContent = rating ? labels[rating]+" ("+rating+" من 5)" : "اختر عدد النجوم";
+  }
+  starBtns.forEach(function(b){
+    b.addEventListener("click",function(){ rating=+b.dataset.v; err.style.display="none"; paint(); });
+  });
+  var answers={};
+  document.querySelectorAll(".aspect").forEach(function(sec){
+    sec.querySelectorAll(".choices button").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        sec.querySelectorAll(".choices button").forEach(function(x){x.classList.remove("sel");});
+        btn.classList.add("sel");
+        answers[sec.dataset.key]={label:sec.dataset.label, value:btn.dataset.val};
+      });
+    });
+  });
+  document.getElementById("send").addEventListener("click",function(){
+    if(!rating){
+      err.style.display="block";
+      document.getElementById("stars").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    var lines=[];
+    lines.push("رأي نزيل — كرم لاين");
+    lines.push("التقييم العام: "+"★".repeat(rating)+"☆".repeat(5-rating)+" ("+rating+" من 5 — "+labels[rating]+")");
+    ["clean","reception","comfort","location"].forEach(function(k){
+      if(answers[k]) lines.push(answers[k].label+": "+answers[k].value);
+    });
+    var comment=document.getElementById("comment").value.trim();
+    var room=document.getElementById("room").value.trim();
+    var name=document.getElementById("name").value.trim();
+    if(comment) lines.push("التعليق: "+comment);
+    if(room) lines.push("رقم الغرفة: "+room);
+    if(name) lines.push("الاسم: "+name);
+    var url="https://wa.me/966506450579?text="+encodeURIComponent(lines.join("\n"));
+    window.open(url,"_blank");
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
