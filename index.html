@@ -52,7 +52,23 @@
     margin: 16px auto 14px; border-radius: 2px;
   }
   .tagline { font-size: 1.05rem; color: #e8dfc9; }
-  main { max-width: 880px; margin: 0 auto; padding: 20px 16px 8px; }
+  .page-nav {
+    display: flex; gap: 8px; justify-content: center;
+    max-width: 880px; margin: 18px auto 0; padding: 0 16px;
+  }
+  .page-nav a {
+    flex: 1; max-width: 320px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none;
+  }
+  .page-nav a.is-current { background: var(--ink); border-color: var(--ink); color: #f4ecd9; }
+  main { max-width: 880px; margin: 0 auto; padding: 8px 16px 8px; }
   .tools {
     position: sticky; top: 0; z-index: 10;
     background: var(--paper);
@@ -152,6 +168,10 @@
   <div class="logo-rule"></div>
   <p class="tagline">أهلاً بكم في كرم لاين — دليلكم للأماكن القريبة</p>
 </header>
+<nav class="page-nav" aria-label="أقسام دليل النزلاء">
+  <a href="index.html" class="is-current" aria-current="page">الأماكن القريبة</a>
+  <a href="channels.html">قنوات التلفزيون</a>
+</nav>
 <main>
   <div class="tools">
     <input class="search" id="search" type="search" placeholder="ابحث عن مكان قريب…" aria-label="بحث في الأماكن القريبة">

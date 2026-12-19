@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كرم لاين KARAM LAYN — قنوات التلفزيون</title>
+<meta name="description" content="دليل قنوات التلفزيون في فندق كرم لاين مع أرقام القنوات.">
+<meta name="theme-color" content="#123332">
+<style>
+  :root {
+    --ink: #16302e;
+    --ink-soft: #4c625e;
+    --paper: #f7f3ea;
+    --card: #fffdf8;
+    --gold: #b98a3e;
+    --gold-soft: #e9dcc2;
+    --line: #e3dac6;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header {
+    background: linear-gradient(160deg, #0e2a28 0%, #17403c 70%, #1d4a43 100%);
+    color: #f4ecd9;
+    text-align: center;
+    padding: 40px 20px 30px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .logo-ar {
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: .01em;
+    line-height: 1.25;
+  }
+  .logo-en {
+    font-size: clamp(.95rem, 4vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: .42em;
+    text-indent: .42em;
+    color: var(--gold-soft);
+    margin-top: 2px;
+  }
+  .logo-rule {
+    width: 72px; height: 2px; background: var(--gold);
+    margin: 16px auto 14px; border-radius: 2px;
+  }
+  .tagline { font-size: 1.05rem; color: #e8dfc9; }
+  .page-nav {
+    display: flex; gap: 8px; justify-content: center;
+    max-width: 880px; margin: 18px auto 0; padding: 0 16px;
+  }
+  .page-nav a {
+    flex: 1; max-width: 320px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none;
+  }
+  .page-nav a.is-current { background: var(--ink); border-color: var(--ink); color: #f4ecd9; }
+  main { max-width: 880px; margin: 0 auto; padding: 8px 16px 8px; }
+  .tools {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--paper);
+    padding: 12px 0 10px;
+  }
+  .search {
+    width: 100%;
+    font: inherit; font-size: 1rem;
+    padding: 14px 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+  }
+  .search:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185,138,62,.18); }
+  .chips {
+    display: flex; gap: 8px; margin-top: 12px;
+    overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    font: inherit; font-size: .95rem; font-weight: 600;
+    white-space: nowrap;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .chip.is-active { background: var(--ink); border-color: var(--ink); color: #f4ecd9; }
+  .hint { color: var(--ink-soft); font-size: .95rem; margin: 14px 2px 0; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .channel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 1px 3px rgba(22,48,46,.05);
+  }
+  .channel-num {
+    flex: none;
+    min-width: 78px; text-align: center;
+    font-size: 1.7rem; font-weight: 800; line-height: 1.2;
+    color: #f4ecd9;
+    background: linear-gradient(160deg, #17403c, #1d4a43);
+    border-bottom: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .channel-body { min-width: 0; }
+  .channel-body h3 {
+    font-size: 1.12rem; font-weight: 700; line-height: 1.45;
+    text-align: left; overflow-wrap: anywhere;
+  }
+  .channel-body p { color: var(--ink-soft); font-size: .95rem; margin-top: 2px; }
+  .empty {
+    display: none;
+    text-align: center; color: var(--ink-soft);
+    padding: 44px 16px; font-size: 1.02rem;
+  }
+  .empty.show { display: block; }
+  [hidden] { display: none !important; }
+  footer {
+    text-align: center; color: var(--ink-soft);
+    font-size: .9rem; padding: 34px 16px 40px;
+  }
+  footer .f-logo { font-weight: 800; color: var(--ink); font-size: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-ar">كرم لاين</div>
+  <div class="logo-en" dir="ltr">KARAM LAYN</div>
+  <div class="logo-rule"></div>
+  <p class="tagline">أهلاً بكم في كرم لاين — دليلكم لقنوات التلفزيون</p>
+</header>
+<nav class="page-nav" aria-label="أقسام دليل النزلاء">
+  <a href="index.html">الأماكن القريبة</a>
+  <a href="channels.html" class="is-current" aria-current="page">قنوات التلفزيون</a>
+</nav>
+<main>
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="ابحث برقم القناة أو اسمها…" aria-label="بحث في قنوات التلفزيون">
+    <div class="chips" role="group" aria-label="تصفية حسب القسم">
+      <button type="button" class="chip is-active" data-filter="all">الكل</button>
+      <button type="button" class="chip" data-filter="news">أخبار</button>
+      <button type="button" class="chip" data-filter="sports">رياضة</button>
+      <button type="button" class="chip" data-filter="movies">أفلام ومسلسلات</button>
+      <button type="button" class="chip" data-filter="family">أطفال وعائلة</button>
+      <button type="button" class="chip" data-filter="culture">دينية وثقافية</button>
+    </div>
+  </div>
+  <p class="hint">أدخل رقم القناة في جهاز التحكم للانتقال إليها مباشرة.</p>
+  <div class="grid" id="channels">
+        <article class="channel" data-cat="family" data-search="001 1 Saudi TV HD قناة سعودية عامة أطفال وعائلة">
+          <div class="channel-num" dir="ltr">001</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Saudi TV HD</h3>
+            <p>قناة سعودية عامة</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="002 2 Thikrayatt HD ذكريات وبرامج تراثية أطفال وعائلة">
+          <div class="channel-num" dir="ltr">002</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Thikrayatt HD</h3>
+            <p>ذكريات وبرامج تراثية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="news" data-search="003 3 Al Ekhbaria HD أخبار أخبار">
+          <div class="channel-num" dir="ltr">003</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Al Ekhbaria HD</h3>
+            <p>أخبار</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="culture" data-search="004 4 Saudi CH For Quran HD القرآن الكريم دينية وثقافية">
+          <div class="channel-num" dir="ltr">004</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Saudi CH For Quran HD</h3>
+            <p>القرآن الكريم</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="culture" data-search="005 5 Saudi CH For Sunnah HD السنة النبوية دينية وثقافية">
+          <div class="channel-num" dir="ltr">005</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Saudi CH For Sunnah HD</h3>
+            <p>السنة النبوية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="culture" data-search="006 6 Al Thaqafeya ثقافة دينية وثقافية">
+          <div class="channel-num" dir="ltr">006</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Al Thaqafeya</h3>
+            <p>ثقافة</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="007 7 MBC 1 برامج ومسلسلات عائلية أطفال وعائلة">
+          <div class="channel-num" dir="ltr">007</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC 1</h3>
+            <p>برامج ومسلسلات عائلية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="008 8 Rotana Khalijia برامج خليجية أطفال وعائلة">
+          <div class="channel-num" dir="ltr">008</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Rotana Khalijia</h3>
+            <p>برامج خليجية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="culture" data-search="009 9 Asharq Documentary HD وثائقيات دينية وثقافية">
+          <div class="channel-num" dir="ltr">009</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Asharq Documentary HD</h3>
+            <p>وثائقيات</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="culture" data-search="010 10 Asharq Discovery HD اكتشاف ووثائقيات دينية وثقافية">
+          <div class="channel-num" dir="ltr">010</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Asharq Discovery HD</h3>
+            <p>اكتشاف ووثائقيات</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="news" data-search="011 11 Al Hadath أخبار أخبار">
+          <div class="channel-num" dir="ltr">011</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Al Hadath</h3>
+            <p>أخبار</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="news" data-search="012 12 Al Arabiya أخبار أخبار">
+          <div class="channel-num" dir="ltr">012</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Al Arabiya</h3>
+            <p>أخبار</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="013 13 MBC 4 برامج عائلية أطفال وعائلة">
+          <div class="channel-num" dir="ltr">013</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC 4</h3>
+            <p>برامج عائلية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="014 14 MBC Drama مسلسلات ودراما أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">014</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC Drama</h3>
+            <p>مسلسلات ودراما</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="015 15 MBC Bollywood أفلام ومسلسلات هندية أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">015</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC Bollywood</h3>
+            <p>أفلام ومسلسلات هندية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="016 16 MBC 2 أفلام أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">016</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC 2</h3>
+            <p>أفلام</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="017 17 MBC Action أفلام ومسلسلات أكشن أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">017</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC Action</h3>
+            <p>أفلام ومسلسلات أكشن</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="018 18 MBC 3 أطفال أطفال وعائلة">
+          <div class="channel-num" dir="ltr">018</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC 3</h3>
+            <p>أطفال</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="news" data-search="019 19 Al Arabiya Business أخبار أعمال واقتصاد أخبار">
+          <div class="channel-num" dir="ltr">019</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Al Arabiya Business</h3>
+            <p>أخبار أعمال واقتصاد</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="020 20 MBC Masr HD برامج ومسلسلات مصرية أطفال وعائلة">
+          <div class="channel-num" dir="ltr">020</div>
+          <div class="channel-body">
+            <h3 dir="ltr">MBC Masr HD</h3>
+            <p>برامج ومسلسلات مصرية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="sports" data-search="021 21 KSA SPORTS 1 HD رياضة رياضة">
+          <div class="channel-num" dir="ltr">021</div>
+          <div class="channel-body">
+            <h3 dir="ltr">KSA SPORTS 1 HD</h3>
+            <p>رياضة</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="022 22 Rotana Music موسيقى أطفال وعائلة">
+          <div class="channel-num" dir="ltr">022</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Rotana Music</h3>
+            <p>موسيقى</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="023 23 Rotana Clip كليبات غنائية أطفال وعائلة">
+          <div class="channel-num" dir="ltr">023</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Rotana Clip</h3>
+            <p>كليبات غنائية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="024 24 Rotana Classic أفلام كلاسيكية أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">024</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Rotana Classic</h3>
+            <p>أفلام كلاسيكية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="025 25 Rotana Drama مسلسلات ودراما أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">025</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Rotana Drama</h3>
+            <p>مسلسلات ودراما</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="026 26 Rotana Cinema EGY أفلام مصرية أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">026</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Rotana Cinema EGY</h3>
+            <p>أفلام مصرية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="movies" data-search="027 27 Rotana Cinema KSA أفلام سعودية أفلام ومسلسلات">
+          <div class="channel-num" dir="ltr">027</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Rotana Cinema KSA</h3>
+            <p>أفلام سعودية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="028 28 SBC HD برامج وترفيه أطفال وعائلة">
+          <div class="channel-num" dir="ltr">028</div>
+          <div class="channel-body">
+            <h3 dir="ltr">SBC HD</h3>
+            <p>برامج وترفيه</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="029 29 Saudia Alaan TV HD برامج سعودية أطفال وعائلة">
+          <div class="channel-num" dir="ltr">029</div>
+          <div class="channel-body">
+            <h3 dir="ltr">Saudia Alaan TV HD</h3>
+            <p>برامج سعودية</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="sports" data-search="030 30 KSA SPORTS 2 HD رياضة رياضة">
+          <div class="channel-num" dir="ltr">030</div>
+          <div class="channel-body">
+            <h3 dir="ltr">KSA SPORTS 2 HD</h3>
+            <p>رياضة</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="sports" data-search="031 31 thmanyah.1 رياضة رياضة">
+          <div class="channel-num" dir="ltr">031</div>
+          <div class="channel-body">
+            <h3 dir="ltr">thmanyah.1</h3>
+            <p>رياضة</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="sports" data-search="032 32 thmanyah.2 رياضة رياضة">
+          <div class="channel-num" dir="ltr">032</div>
+          <div class="channel-body">
+            <h3 dir="ltr">thmanyah.2</h3>
+            <p>رياضة</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="sports" data-search="033 33 thmanyah.3 رياضة رياضة">
+          <div class="channel-num" dir="ltr">033</div>
+          <div class="channel-body">
+            <h3 dir="ltr">thmanyah.3</h3>
+            <p>رياضة</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="family" data-search="034 34 LBC SAT برامج وترفيه أطفال وعائلة">
+          <div class="channel-num" dir="ltr">034</div>
+          <div class="channel-body">
+            <h3 dir="ltr">LBC SAT</h3>
+            <p>برامج وترفيه</p>
+          </div>
+        </article>
+        <article class="channel" data-cat="culture" data-search="035 35 AL Resala برامج دينية دينية وثقافية">
+          <div class="channel-num" dir="ltr">035</div>
+          <div class="channel-body">
+            <h3 dir="ltr">AL Resala</h3>
+            <p>برامج دينية</p>
+          </div>
+        </article>
+  </div>
+  <p class="empty" id="empty">لا توجد قناة مطابقة لبحثك. جرّب رقماً أو اسماً آخر.</p>
+</main>
+<footer>
+  <div class="f-logo">كرم لاين · <span dir="ltr">KARAM LAYN</span></div>
+  <p>نتمنى لكم إقامة سعيدة</p>
+</footer>
+<script>
+(function () {
+  var search = document.getElementById('search');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.channel'));
+  var empty = document.getElementById('empty');
+  var activeFilter = 'all';
+
+  function normalize(s) {
+    return s.toLowerCase()
+      .replace(/[ً-ٰٟ]/g, '')
+      .replace(/[إأآا]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+      .trim();
+  }
+
+  function apply() {
+    var q = normalize(search.value);
+    var visible = 0;
+    cards.forEach(function (card) {
+      var okCat = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+      var okText = !q || normalize(card.getAttribute('data-search')).indexOf(q) !== -1;
+      var show = okCat && okText;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    empty.classList.toggle('show', visible === 0);
+  }
+
+  search.addEventListener('input', apply);
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      activeFilter = chip.getAttribute('data-filter');
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>
